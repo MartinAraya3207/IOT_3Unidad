@@ -1,0 +1,23 @@
+COMPATIBILIDAD CON COMPUTADORES INACAP
+
+La captura proporcionada muestra un dispositivo virtual Pixel 7 Pro con Android API 37.1 (x86_64). Esto es la versión del emulador/Android, no la versión de Android Studio ni la de Gradle.
+
+Este proyecto mantiene compileSdk=35, targetSdk=35, Java 17 y Kotlin JVM target 17. Una aplicación compilada con SDK 35 puede ejecutarse normalmente en un dispositivo con una versión Android posterior, como el emulador que aparece en la captura. No es necesario cambiar compileSdk solo por usar ese emulador.
+
+Versiones declaradas en este proyecto:
+- Android Gradle Plugin: 8.9.1
+- Kotlin Android/Compose: 2.1.20
+- Google Services plugin: 4.4.2
+- Java/JDK requerido: 17
+- compileSdk/targetSdk: 35
+- minSdk: 24
+- Compose BOM: 2025.05.01
+- Activity Compose: 1.10.1
+- Navigation Compose: 2.9.0
+- Firebase BoM: 34.3.0
+
+IMPORTANTE:
+1. Debes abrir el proyecto con JDK 17 en Android Studio (Settings > Build, Execution, Deployment > Build Tools > Gradle > Gradle JDK).
+2. El archivo app/google-services.json debe pertenecer al proyecto Firebase de tu equipo. No se incluye porque es específico de cada proyecto.
+3. La captura no permite identificar la versión de Android Studio ni la versión de Gradle instalada en el laboratorio. Si Android Studio pide una actualización o aparece un error de sincronización, comparte el error o una captura de Help > About y de Gradle JDK.
+4. La compatibilidad con el emulador no equivale a una compilación probada en el computador del laboratorio; ejecuta Sync Project with Gradle Files y luego Run.

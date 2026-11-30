@@ -1,0 +1,18 @@
+<!--
+  AGREGAR a app/src/main/AndroidManifest.xml
+  Van DENTRO de <manifest ...>, justo ANTES de la etiqueta <application ...>.
+  No borren nada de lo que ya trae el archivo.
+-->
+
+    <!-- La app necesita un celular con Bluetooth Low Energy -->
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="true" />
+
+    <!-- Android 12 o superior -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- Android 11 o inferior -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />

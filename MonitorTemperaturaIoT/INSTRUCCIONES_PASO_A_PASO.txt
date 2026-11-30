@@ -1,0 +1,86 @@
+MONITOR DE TEMPERATURA IoT — PASO A PASO COMPLETO
+
+ANTES DE EMPEZAR
+- Android Studio actualizado y JDK 17 configurado para Gradle.
+- Internet disponible para descargar dependencias y usar Firebase.
+- Proyecto Firebase del equipo (no uses un google-services.json de otra app).
+- Para probar solo nube/sincronización no necesitas Arduino; usa el botón de lectura simulada. Para controlar hardware real necesitas módulo Bluetooth compatible y sensor.
+
+PASO 1. EXTRAER EL ZIP
+1. Extrae el ZIP.
+2. Copia la carpeta MonitorTemperaturaIoT a C:\AndroidProjects\MonitorTemperaturaIoT.
+3. Evita abrirlo desde OneDrive/Escritorio para reducir bloqueos de archivos.
+
+PASO 2. ABRIR EN ANDROID STUDIO
+1. Abre Android Studio > Open.
+2. Selecciona la carpeta MonitorTemperaturaIoT que contiene settings.gradle.kts.
+3. En Settings > Build, Execution, Deployment > Build Tools > Gradle, selecciona JDK 17 como Gradle JDK.
+4. Espera a que termine la sincronización de Gradle.
+
+PASO 3. DEPENDENCIAS ANDROID Y FIREBASE
+Las dependencias ya están agregadas en app/build.gradle.kts: Compose Material 3, Activity Compose, Navigation Compose, Firebase BoM, Firestore y Firebase Authentication.
+1. Abre app/build.gradle.kts y revisa que estén las dependencias existentes; no las dupliques.
+2. Tras agregar el archivo Firebase del paso 4, pulsa Sync Now.
+
+PASO 4. CONECTAR EL PROYECTO A FIREBASE
+1. Entra a https://console.firebase.google.com/ y abre el proyecto de tu equipo.
+2. En configuración del proyecto, agrega una aplicación Android con este ID exacto: com.example.monitortemperaturaiot
+3. Descarga google-services.json.
+4. Copia el archivo en MonitorTemperaturaIoT/app/google-services.json (no dentro de src).
+5. En Authentication > Sign-in method, habilita Email/Password.
+6. En Firestore Database, crea la base de datos si todavía no existe. Si ya existe, usa la existente.
+7. Revisa y publica reglas seguras apropiadas para las cuentas del equipo; no dejes reglas abiertas en producción. El archivo firebase/firestore.rules es una referencia y debe revisarse antes de publicarlo.
+8. Vuelve a Android Studio y pulsa Sync Now.
+
+PASO 5. COMPILAR
+1. Selecciona Build > Clean Project.
+2. Selecciona Build > Rebuild Project.
+3. Si falla, copia el mensaje rojo completo de Build Output; no borres archivos src ni el proyecto entero.
+
+PASO 6. EJECUTAR LA APP
+1. Conecta un teléfono Android por USB con depuración USB habilitada o inicia un emulador.
+2. Selecciona el dispositivo arriba en Android Studio.
+3. Pulsa Run (triángulo verde).
+4. Concede permisos Bluetooth cuando los solicite si vas a usar Bluetooth. Internet se usa para Firebase; Android no necesita un comando especial para conectar dos teléfonos al mismo Wi-Fi.
+
+PASO 7. REGISTRAR E INICIAR SESIÓN
+1. En la app pulsa Crear cuenta nueva.
+2. Usa un correo de prueba y una contraseña de al menos 6 caracteres.
+3. Si ya tienes cuenta, inicia sesión.
+4. Si aparece error de autenticación, revisa que Email/Password esté habilitado en Firebase Authentication y que google-services.json corresponda a esta app.
+
+PASO 8. PROBAR TEMPERATURA Y FIRESTORE SIN ARDUINO
+1. En el monitor pulsa Guardar prueba 24,5 °C.
+2. Abre Firebase Console > Firestore Database.
+3. Comprueba que se guardó el documento de temperatura/historial.
+4. La lectura de prueba no viene de un sensor real; es para validar la app y la nube.
+
+PASO 9. PROBAR DOS CELULARES POR WI-FI/INTERNET
+1. Instala/ejecuta la misma app en dos teléfonos.
+2. Conecta ambos a una red con Internet (puede ser el mismo Wi-Fi o redes distintas).
+3. Inicia sesión con cuentas válidas del mismo proyecto Firebase.
+4. Registra una temperatura en el teléfono 1.
+5. Revisa el historial del teléfono 2. Ambos leen los datos desde Firestore; no hay un comando que empareje directamente los celulares.
+6. Si no se sincroniza, verifica Internet, google-services.json, Authentication y reglas de Firestore.
+
+PASO 10. PROBAR BLUETOOTH FÍSICO (OPCIONAL)
+1. Empareja un módulo Bluetooth clásico compatible desde Ajustes del teléfono.
+2. En la app pulsa Buscar dispositivos y selecciona el módulo.
+3. El firmware debe hablar el protocolo que espera la app: GET_TEMP, LED_ON y LED_OFF.
+4. El archivo Arduino/MonitorTemperaturaIoT.ino es una referencia; adapta pines, sensor y módulo reales. Sin hardware, el control físico no se puede validar.
+
+PASO 11. PRUEBAS Y SEGURIDAD
+1. Prueba login correcto e incorrecto.
+2. Prueba guardar lectura, verla en Firestore y comprobarla en el segundo teléfono.
+3. Prueba desconectar/reconectar Internet.
+4. Revisa PLAN_PRUEBAS.md y registra resultados reales.
+5. Revisa SEGURIDAD_OT.md y firebase/firestore.rules. No guardes contraseñas en texto plano ni publiques reglas abiertas.
+
+PERMISOS INCLUIDOS EN AndroidManifest.xml
+- INTERNET: comunicación con Firebase.
+- ACCESS_NETWORK_STATE y ACCESS_WIFI_STATE: consultar estado de red/Wi-Fi.
+- Bluetooth clásico para Android 11 o anterior y BLUETOOTH_CONNECT/SCAN para Android 12 o superior.
+Estos permisos no conectan automáticamente los teléfonos a una red Wi-Fi; la red se selecciona desde Ajustes de Android.
+
+IMPORTANTE
+El ZIP incluye código y dependencias, pero no puede incluir un google-services.json válido para tu Firebase porque es específico del proyecto. No se debe prometer compilación o sincronización real hasta probarlo en tu Android Studio y tus dispositivos.
